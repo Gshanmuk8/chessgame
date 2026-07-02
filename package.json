@@ -1,0 +1,30 @@
+{
+  "name": "chess",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Production-quality chess engine and web application in TypeScript",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm run test --workspaces --if-present",
+    "bench": "npm run bench --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "eslint": "^9.28.0",
+    "prettier": "^3.5.0",
+    "typescript": "^5.8.0",
+    "typescript-eslint": "^8.33.0",
+    "vitest": "3.2.6"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "@chess/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bitboard chess engine: rules, search, evaluation. Pure TypeScript, no DOM dependencies.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench": "vitest bench --run",
+    "perft": "node bench/perft.ts",
+    "alloc": "node --expose-gc bench/alloc.ts",
+    "typecheck": "tsc --noEmit"
+  }
+}
