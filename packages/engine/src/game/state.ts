@@ -12,7 +12,14 @@ export const GameResult = {
 
 export type GameResult = (typeof GameResult)[keyof typeof GameResult];
 
-function positionSignature(pos: Position): string {
+/**
+ * A stable string key for a position's repetition-relevant state (piece
+ * placement, side to move, castling rights, en-passant square). Two positions
+ * with the same signature are the same position for threefold-repetition
+ * purposes. Exported so callers can maintain a repetition history to pass into
+ * {@link gameResult}.
+ */
+export function positionSignature(pos: Position): string {
   const pieces: string[] = [];
   for (let i = 0; i < pos.board.length; i++) {
     const piece = pos.board[i]!;
